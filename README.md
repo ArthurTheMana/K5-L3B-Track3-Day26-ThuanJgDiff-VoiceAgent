@@ -73,6 +73,10 @@ sequenceDiagram
 > Ví dụ đã điền đầy đủ (domain *Thư viện trường*) để tham khảo khi làm bài:
 > [`docs/examples/`](docs/examples/README.md)
 
+## Cấu hình triển khai của nhóm ThuanJgDiff
+
+Nhóm dùng AI Technical Support Assistant với Faster Whisper và Piper chạy local, GPT-4.1-mini qua OpenRouter. Cài đặt theo [hướng dẫn Local Audio](docs/LOCAL_SETUP.md) thay cho cấu hình cloud mặc định bên dưới. Kết quả offline: 55 tests PASS, retrieval 18/18 (100%). Kết quả CP4–CP5 sẽ được cập nhật riêng từ thực nghiệm.
+
 ## 1. Cài đặt (≈ 5 phút)
 
 Yêu cầu Python 3.11–3.14, trình duyệt Chrome/Edge có micro, và **một OpenAI API key**.

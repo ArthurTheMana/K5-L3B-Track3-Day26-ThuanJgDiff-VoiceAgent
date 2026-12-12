@@ -2,9 +2,9 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): ThuanJgDiff
+- Lớp (L3A / L3B): L3B
+- Domain đã chọn: AI Technical Support Assistant
 
 ## Video demo
 
@@ -17,6 +17,5 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
-
+| ChatGPT (Nguyễn Tài Minh Huy) | Phân tích yêu cầu, hỗ trợ thiết kế và viết tích hợp local STT/TTS, xử lý lỗi PyAV và API, bổ sung tests, xây dựng FAQ và bộ câu hỏi retrieval, soạn tài liệu kỹ thuật. Kết quả kiểm thử được lấy từ terminal và hội thoại thực tế. |
 Không dùng AI thì ghi "Không sử dụng".
