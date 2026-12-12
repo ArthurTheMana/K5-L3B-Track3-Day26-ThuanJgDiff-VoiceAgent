@@ -1,12 +1,74 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "python venv cài đặt môi trường",
+    "expect": "Python và môi trường ảo venv?"
+  },
+  {
+    "question": "cai dependencies pip",
+    "expect": "Cài dependencies bằng pip?"
+  },
+  {
+    "question": "kiem tra xung dot thu vien",
+    "expect": "Kiểm tra xung đột thư viện?"
+  },
+  {
+    "question": "khoi dong server pipecat",
+    "expect": "Khởi động server Pipecat?"
+  },
+  {
+    "question": "ket noi microphone",
+    "expect": "Kết nối microphone WebRTC?"
+  },
+  {
+    "question": "dung server bang cach nao",
+    "expect": "Dừng server đang chạy?"
+  },
+  {
+    "question": "loi 401 api key",
+    "expect": "API key lỗi 401?"
+  },
+  {
+    "question": "openrouter endpoint llm",
+    "expect": "OpenRouter endpoint LLM?"
+  },
+  {
+    "question": "faster whisper nhan dang",
+    "expect": "Faster Whisper nhận dạng giọng nói?"
+  },
+  {
+    "question": "piper tong hop giong",
+    "expect": "Piper tổng hợp giọng tiếng Việt?"
+  },
+  {
+    "question": "vad thoi gian im lang",
+    "expect": "VAD thời gian im lặng?"
+  },
+  {
+    "question": "ngat loi barge in",
+    "expect": "Ngắt lời barge-in?"
+  },
+  {
+    "question": "tra cuu knowledge base",
+    "expect": "Tra cứu knowledge base?"
+  },
+  {
+    "question": "do latency transcript",
+    "expect": "Đo latency và transcript?"
+  },
+  {
+    "question": "chay pytest ruff",
+    "expect": "Chạy kiểm thử pytest và Ruff?"
+  },
+  {
+    "question": "giá vàng hôm nay",
+    "expect": null
+  },
+  {
+    "question": "thời tiết Hà Nội ngày mai",
+    "expect": null
+  },
+  {
+    "question": "công thức nấu phở bò",
+    "expect": null
+  }
 ]

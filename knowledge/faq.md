@@ -1,34 +1,48 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Hỗ trợ kỹ thuật Voice Agent Day 26
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Nguồn: README.md, docs/02-tuning.md, RULES.md, cấu hình và bản tích hợp local P1 của dự án.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Python và môi trường ảo venv?
+Dùng Python 3.11 đến 3.14. Tạo môi trường riêng bằng venv rồi kích hoạt trước khi cài thư viện.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Cài dependencies bằng pip?
+Chạy python -m pip install -e ".[dev]" trong thư mục repo sau khi kích hoạt môi trường ảo.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Kiểm tra xung đột thư viện?
+Dùng python -m pip check để tìm dependency không tương thích. Không tự ý hạ phiên bản thư viện khi chưa kiểm thử lại.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Khởi động server Pipecat?
+Chạy voice-agent run rồi mở localhost:7860/client trong trình duyệt.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Kết nối microphone WebRTC?
+Trong Playground chọn Connect và cấp quyền microphone. Nếu mic bị mute thì bật lại biểu tượng mic.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Dừng server đang chạy?
+Nhấn Ctrl+C trong terminal. Khi đổi cấu hình, khởi động server lại để áp dụng.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## API key lỗi 401?
+HTTP 401 là lỗi xác thực. Kiểm tra key có thuộc đúng provider và endpoint không. Không gửi key thật vào chat hoặc commit.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## OpenRouter endpoint LLM?
+Cấu hình LLM_PROVIDER=openai và LLM_BASE_URL=https://openrouter.ai/api/v1 cho endpoint tương thích. Dùng model ID đầy đủ của OpenRouter.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Faster Whisper nhận dạng giọng nói?
+Bản local dùng Faster Whisper small trên CPU int8 để chuyển âm thanh thành chữ. Có thể truyền mảng mono float32 16 kHz để tránh lỗi giải mã PyAV.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Piper tổng hợp giọng tiếng Việt?
+Bản local dùng Piper với giọng vi_VN-vais1000-medium. Model chạy trên máy và không cần API key âm thanh.
+
+## VAD thời gian im lặng?
+VAD_STOP_SECS quy định thời gian im lặng trước khi kiểm tra hết lượt. Giá trị thấp nhanh hơn nhưng có thể cắt lời khi người dùng ngập ngừng.
+
+## Ngắt lời barge-in?
+ALLOW_INTERRUPTIONS bật khả năng người dùng nói chen khi bot đang nói. Cần thử thực tế để xác nhận bot dừng và nghe lượt mới.
+
+## Tra cứu knowledge base?
+Công cụ search_knowledge tìm các mục trong knowledge/faq.md. Nếu không tìm thấy thông tin, agent phải từ chối thay vì tự bịa.
+
+## Đo latency và transcript?
+Đo từ lúc ngừng nói đến khi nghe âm thanh đầu tiên của bot. Transcript nằm trong logs/transcript-*.jsonl; không commit log hoặc bản ghi âm.
+
+## Chạy kiểm thử pytest và Ruff?
+Dùng python -m pytest -q để chạy test và python -m ruff check . để kiểm tra chất lượng mã.

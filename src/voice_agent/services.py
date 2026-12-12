@@ -24,6 +24,10 @@ def _drop_empty(**kwargs: Any) -> dict[str, Any]:
 
 def build_stt(cfg: AgentConfig):
     model = cfg.model_for("stt")
+    if cfg.stt_provider == "faster_whisper":
+        from .local_audio import build_local_stt
+
+        return build_local_stt(cfg)
     if cfg.stt_provider == "openai":
         from pipecat.services.openai.stt import OpenAISTTService
 
@@ -71,6 +75,10 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
 
 def build_tts(cfg: AgentConfig):
     model = cfg.model_for("tts")
+    if cfg.tts_provider == "piper":
+        from .local_audio import build_local_tts
+
+        return build_local_tts(cfg)
     if cfg.tts_provider == "openai":
         from pipecat.services.openai.tts import OpenAIRealtimeTTSService
 
