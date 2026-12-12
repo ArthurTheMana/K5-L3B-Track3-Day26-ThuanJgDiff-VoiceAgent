@@ -1,25 +1,26 @@
 # Thông tin nhóm
 
-Chỉ điền file này nếu **làm nhóm (2–3 người)**. Làm cá nhân thì không cần điền.
+Tên nhóm: ThuanJgDiff
 
-Tên nhóm:
-Lớp (L3A / L3B):
+Lớp: L3B
 
 ## Thành viên
 
-| STT | Họ tên | MSSV | Vai trò | Phần việc chính |
+| STT | Họ tên | MSSV | Vai trò | Checkpoint và phần việc chính |
 | --- | --- | --- | --- | --- |
-| 1 | | | Trưởng nhóm | |
-| 2 | | | Thành viên | |
-| 3 | | | Thành viên | |
+| 1 | Nguyễn Tài Minh Huy | 2A202603828 | Thành viên | CP1–CP3: baseline/tích hợp audio local, knowledge base 15 mục, bộ eval 18 câu (15 trong phạm vi, 3 ngoài phạm vi) |
+| 2 | Phạm Lê Chuẩn | 2A202603784 | Thành viên | CP4–CP5: thử cấu hình và đo latency; đánh giá voice, hoàn thiện báo cáo, demo và hồ sơ nộp |
 
-## Phần cá nhân
+## NguyễnTaiMinhHuy-2A202603828
 
-Mỗi thành viên tạo một mục riêng, đổi tiêu đề `HoVaTen-MSSV` thành họ tên không dấu và MSSV của
-mình, rồi tự viết.
+- Checkpoint phụ trách/đã làm: CP1–CP3 theo phân công của nhóm.
+- Phần việc: Phần nền tảng agent/audio local; knowledge base hỗ trợ kỹ thuật có 15 mục; bộ eval có 18 câu, gồm 3 câu ngoài phạm vi.
+- File chính: `src/voice_agent/local_audio.py`, `src/voice_agent/config.py`, `src/voice_agent/services.py`, `knowledge/faq.md`, `eval/questions.json`, `tests/test_local_audio.py`.
+- Điều học được: Cách tích hợp STT/TTS local và chuẩn bị dữ liệu để đánh giá retrieval.
 
-## HoVaTen-MSSV
+## PhamLeChuan-2A202603784
 
-- Phần việc đã làm:
-- Commit / file chính:
-- Điều học được:
+- Checkpoint: CP4 có số liệu trong `ARCHITECTURE.md`; CP5 có transcript cho đủ 18 câu và link demo trong `report/README.md`. Latency hiện ghi là LLM TTFB; cần đo end-to-end nếu muốn nộp số đo đúng theo định nghĩa đề bài.
+- Phần việc: Chạy tuning; đánh giá agent bằng giọng nói; quay demo và cập nhật báo cáo nộp bài.
+- File chính: `ARCHITECTURE.md`, `docs/EVALUATION.md`, `report/README.md`.
+- Điều học được: Retrieval offline đạt 100% không đồng nghĩa voice agent trả lời đúng mọi câu; STT vẫn có thể làm sai các thuật ngữ như `venv`, `Pipecat` và `VAD_STOP_SECS`. Trong các cấu hình đã thử, `VAD_STOP_SECS=0.6` giữ được câu hỏi khi ngập ngừng với latency thấp hơn cấu hình 1.0.
